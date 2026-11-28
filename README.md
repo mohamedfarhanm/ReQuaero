@@ -1,2 +1,2 @@
 # ReQuaero
-Research Paper Maintenance and Publication Analytics System
+Research Paper Maintenance and Publication Analytics System.
