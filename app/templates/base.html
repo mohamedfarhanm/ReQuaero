@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ReQuaero{% endblock %} · ReQuaero</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="{{ url_for('filters.filter_page') }}">ReQuaero</a>
+    <nav>
+      <a href="{{ url_for('filters.filter_page') }}">Publications</a>
+      <a href="{{ url_for('papers.new_paper') }}">Add Paper</a>
+      <a href="{{ url_for('authors.new_author') }}">Add Author</a>
+    </nav>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">ReQuaero · Research Paper Maintenance &amp; Publication Analytics</footer>
+</body>
+</html>
