@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Publications{% endblock %}
+{% block content %}
+<h1>Publications</h1>
+<!-- TODO(Member 3): stat cards, filter form (search, faculty, from/to date, type), Export CSV button -->
+<div class="card">
+  <table>
+    <thead><tr><th>Title</th><th>Authors</th><th>Date</th><th>Venue</th><th>Type</th><th>DOI</th></tr></thead>
+    <tbody>
+    {% for p in papers %}
+      <tr>
+        <td>{{ p.title }}</td>
+        <td>{{ p.authors | map(attribute='name') | join(', ') }}</td>
+        <td>{{ p.publication_date }}</td><td>{{ p.venue }}</td><td>{{ p.publication_type }}</td>
+        <td>{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.doi }}</a>{% endif %}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No publications yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
