@@ -22,3 +22,7 @@ coverage.xml
 # OS / Editor clutter
 .DS_Store
 Thumbs.db
+
+# Local DB
+instance/
+*.db
