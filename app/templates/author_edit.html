@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ author.name }}{% endblock %}
+{% block content %}
+<h1>Edit Author</h1>
+{% with submit_label="Save Changes" %}{% include "_author_form.html" %}{% endwith %}
+{% endblock %}

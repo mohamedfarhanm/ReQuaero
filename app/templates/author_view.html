@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ author.name }}{% endblock %}
+{% block content %}
+<h1>{{ author.name }}</h1>
+<div class="card">
+  <p><strong>{{ author.position }}</strong>, {{ author.department }}</p>
+  <p>Email: <a href="mailto:{{ author.email }}">{{ author.email }}</a></p>
+  <p><strong>Research areas:</strong> {{ author.research_areas }}</p>
+  {% if author.biography %}<p>{{ author.biography }}</p>{% endif %}
+  <a class="btn secondary" href="{{ url_for('authors.edit_author', author_id=author.author_id) }}">Edit</a>
+</div>
+<h2>Publications ({{ author.papers|length }})</h2>
+<div class="card">
+  <ul>
+  {% for paper in author.papers %}
+    <li><a href="{{ url_for('papers.view_paper', paper_id=paper.paper_id) }}">{{ paper.title }}</a>
+        <span class="muted">({{ paper.publication_date.year }}, {{ paper.venue }})</span></li>
+  {% else %}
+    <li class="muted">No publications yet.</li>
+  {% endfor %}
+  </ul>
+</div>
+{% endblock %}
