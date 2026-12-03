@@ -1,0 +1,27 @@
+{# Shared by new_author.html and author_edit.html. Expects form, errors, next_url, cancel_url, submit_label. #}
+<form method="post" class="card" novalidate>
+  {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+
+  {% macro field(name, label, type="text", required=True) %}
+    <label for="{{ name }}">{{ label }}{% if required %} *{% endif %}</label>
+    <input id="{{ name }}" name="{{ name }}" type="{{ type }}" value="{{ form.get(name, '') }}" {% if required %}required{% endif %}>
+    {% if errors.get(name) %}<div class="field-error">{{ errors[name] }}</div>{% endif %}
+  {% endmacro %}
+
+  {{ field("name", "Full name") }}
+  {{ field("department", "Department / Faculty") }}
+  {{ field("position", "Position / Title") }}
+  {{ field("email", "Email address", "email") }}
+
+  <label for="research_areas">Research areas * <span class="muted">(comma-separated)</span></label>
+  <textarea id="research_areas" name="research_areas" rows="2" required>{{ form.get('research_areas', '') }}</textarea>
+  {% if errors.get('research_areas') %}<div class="field-error">{{ errors['research_areas'] }}</div>{% endif %}
+
+  <label for="biography">Short biography <span class="muted">(optional)</span></label>
+  <textarea id="biography" name="biography" rows="4">{{ form.get('biography', '') }}</textarea>
+
+  <p>
+    <button class="btn" type="submit">{{ submit_label }}</button>
+    <a class="btn secondary" href="{{ cancel_url }}">Cancel</a>
+  </p>
+</form>

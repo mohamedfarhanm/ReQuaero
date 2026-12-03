@@ -2,5 +2,6 @@
 {% block title %}New Author{% endblock %}
 {% block content %}
 <h1>Add Author</h1>
-<div class="card muted">TODO(Member 1): author form (name, department, position, email, research areas, biography).</div>
+{% if next_url %}<p class="muted">After saving you will return to your paper form.</p>{% endif %}
+{% with submit_label="Save Author" %}{% include "_author_form.html" %}{% endwith %}
 {% endblock %}
