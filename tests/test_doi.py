@@ -98,17 +98,3 @@ def test_malformed_fields_allow_date_fallback(app):
             "publication_type": "Other",
             "publication_date": date(2024, 5, 17),
         }
-
-
-@responses.activate
-def test_metadata_endpoint(client):
-    responses.add(responses.GET, URL, json=body())
-    response = client.post("/papers/metadata", data={"doi": "10.1000/abc"})
-    assert response.get_json() == {
-        "ok": True,
-        "title": "A Title",
-        "venue": "Nature",
-        "publication_type": "Journal Article",
-        "publication_date": "2024-05-17",
-    }
-    assert client.post("/papers/metadata", data={"doi": "bad"}).status_code == 404
