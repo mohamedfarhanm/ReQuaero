@@ -4,7 +4,7 @@
 
 ReQuaero is a web application for a college faculty team. It keeps one central list of research papers, one profile per author, lets you filter publications, export a CSV report, and download the PDF when a paper is freely available through its DOI.
 
-> Live demo: **<ADD-RENDER-URL-HERE>** (free hosting; the first load may take a minute)
+> Live demo: Not deployed yet. Hosting setup is deferred.
 
 ## Features
 
@@ -13,7 +13,7 @@ ReQuaero is a web application for a college faculty team. It keeps one central l
 - **Filter**: by faculty (department), date range, publication type, and free-text search (title, DOI, author).
 - **Export**: download the filtered list as CSV.
 - **Free PDFs**: download the open-access PDF of a paper through Unpaywall; a clear message appears when none exists. Paywalls are never bypassed.
-- **Quality**: automated pytest suite (96 tests in the reference build) with all external APIs mocked, GitHub Actions CI, deployed on Render with PostgreSQL.
+- **Quality**: automated pytest suite with external APIs mocked and GitHub Actions CI.
 
 ## Pages
 
@@ -28,7 +28,7 @@ ReQuaero is a web application for a college faculty team. It keeps one central l
 
 ## Technology
 
-Python 3.12 · Flask 3 · Jinja2 · HTML/CSS · Flask-SQLAlchemy · SQLite (development) / PostgreSQL (production) · requests · pytest + responses · GitHub Actions · gunicorn · Render.
+Python 3.12 · Flask 3 · Jinja2 · HTML/CSS · Flask-SQLAlchemy · SQLite · requests · pytest + responses · GitHub Actions.
 
 ## Architecture
 
@@ -37,7 +37,7 @@ A modular monolith: one Flask app with four Blueprints (`filters`, `authors`, `p
 ```
 Browser -> Flask (Blueprints: filters, authors, papers, reports)
         -> SQLAlchemy models (Author, Paper, paper_authors)
-        -> SQLite / PostgreSQL
+        -> configured SQL database
 Backend only: Crossref (metadata), Unpaywall (free PDF)
 ```
 
@@ -51,7 +51,7 @@ tests/          pytest suite (conftest, factories, one test file per module)
 docs/           full project documentation
 scripts/        seed_demo.py, make_pr_stack.sh
 .github/        GitHub Actions workflow
-config.py  run.py  requirements.txt  render.yaml  .env.example
+config.py  run.py  requirements.txt  .env.example
 ```
 
 ## Getting started
@@ -72,7 +72,7 @@ python run.py                        # open http://127.0.0.1:5000
 | Variable | Purpose |
 |---|---|
 | `SECRET_KEY` | signs the session cookie (use a long random value in production) |
-| `DATABASE_URL` | PostgreSQL URL on Render; leave empty locally to use SQLite |
+| `DATABASE_URL` | Optional database URL; leave empty locally to use SQLite |
 | `UNPAYWALL_EMAIL` | a real email address, required by the Unpaywall API |
 
 Never commit `.env`.
@@ -94,7 +94,7 @@ External services are faked, so the tests need no internet connection. The same 
 
 ## Deployment
 
-Deployed on Render with a PostgreSQL database. Build command `pip install -r requirements.txt`, start command `gunicorn run:app`, health check `/health`. Step by step: [docs/10_RENDER_DEPLOYMENT.md](docs/10_RENDER_DEPLOYMENT.md).
+Deployment has not been configured. The deployment guide is available in [docs/10_RENDER_DEPLOYMENT.md](docs/10_RENDER_DEPLOYMENT.md) for a later setup.
 
 ## Documentation
 
@@ -104,13 +104,13 @@ Start at [docs/00_INDEX.md](docs/00_INDEX.md): overview, architecture, database,
 
 | Member | Responsibility |
 |---|---|
-| <NAME 1> | Authors module, deployment, README |
-| <NAME 2> | Papers module, DOI metadata |
-| <NAME 3> | Filters, CSV export, PDF download |
+| Member 1 | Authors module, README |
+| Member 2 | Papers module, DOI metadata |
+| Member 3 | Filters, CSV export, PDF download |
 
 ## Screenshots
 
-<!-- Add after the demo: filter page, add paper, add author, CI run, Render dashboard -->
+Screenshots can be added after the local demo or deployment is available.
 
 ## Future improvements
 
