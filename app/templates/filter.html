@@ -2,20 +2,54 @@
 {% block title %}Publications{% endblock %}
 {% block content %}
 <h1>Publications</h1>
-<!-- TODO(Member 3): stat cards, filter form (search, faculty, from/to date, type), Export CSV button -->
+
+<div class="stats">
+  <div class="stat"><span>{{ stats.papers }}</span>Total publications</div>
+  <div class="stat"><span>{{ stats.authors }}</span>Total authors</div>
+  <div class="stat"><span>{{ stats.departments }}</span>Departments</div>
+</div>
+
+<form method="get" action="{{ url_for('filters.filter_page') }}" class="card filters">
+  <div><label for="q">Search</label>
+    <input id="q" name="q" type="text" placeholder="Title, DOI or author" value="{{ selected.get('q', '') }}"></div>
+  <div><label for="department">Faculty / Department</label>
+    <select id="department" name="department">
+      <option value="">All</option>
+      {% for d in departments %}<option value="{{ d }}" {% if selected.get('department') == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+    </select></div>
+  <div><label for="date_from">From date</label>
+    <input id="date_from" name="date_from" type="date" value="{{ selected.get('date_from', '') }}"></div>
+  <div><label for="date_to">To date</label>
+    <input id="date_to" name="date_to" type="date" value="{{ selected.get('date_to', '') }}"></div>
+  <div><label for="type">Publication type</label>
+    <select id="type" name="type">
+      <option value="">All</option>
+      {% for t in publication_types %}<option value="{{ t }}" {% if selected.get('type') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+    </select></div>
+  <div class="filter-actions">
+    <button class="btn" type="submit">Apply Filters</button>
+    <a class="btn secondary" href="{{ url_for('filters.filter_page') }}">Reset</a>
+    <a class="btn secondary" href="{{ url_for('reports.export_csv', **selected.to_dict()) }}">Export CSV</a>
+  </div>
+</form>
+
 <div class="card">
   <table>
-    <thead><tr><th>Title</th><th>Authors</th><th>Date</th><th>Venue</th><th>Type</th><th>DOI</th></tr></thead>
+    <thead><tr><th>Title</th><th>Authors</th><th>Department(s)</th><th>Date</th><th>Venue</th><th>Type</th><th>DOI</th><th></th></tr></thead>
     <tbody>
     {% for p in papers %}
       <tr>
-        <td>{{ p.title }}</td>
-        <td>{{ p.authors | map(attribute='name') | join(', ') }}</td>
-        <td>{{ p.publication_date }}</td><td>{{ p.venue }}</td><td>{{ p.publication_type }}</td>
-        <td>{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.doi }}</a>{% endif %}</td>
+        <td><a href="{{ url_for('papers.view_paper', paper_id=p.paper_id) }}">{{ p.title }}</a></td>
+        <td>{% for a in p.authors %}<a href="{{ url_for('authors.view_author', author_id=a.author_id) }}">{{ a.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</td>
+        <td>{{ p.authors | map(attribute='department') | unique | join(', ') }}</td>
+        <td>{{ p.publication_date }}</td>
+        <td>{{ p.venue }}</td>
+        <td>{{ p.publication_type }}</td>
+        <td>{% if p.doi %}<a href="https://doi.org/{{ p.doi }}" target="_blank" rel="noopener">{{ p.doi }}</a>{% endif %}</td>
+        <td>{% if p.doi %}<a href="{{ url_for('reports.download_pdf', paper_id=p.paper_id) }}">PDF</a>{% endif %}</td>
       </tr>
     {% else %}
-      <tr><td colspan="6" class="muted">No publications yet.</td></tr>
+      <tr><td colspan="8" class="muted">No publications match your filters.</td></tr>
     {% endfor %}
     </tbody>
   </table>
