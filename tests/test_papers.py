@@ -168,3 +168,19 @@ def test_edit_form_preserves_author_order(client, app):
 def test_cancel_author_creation_resumes_draft(client):
     client.post("/papers/new", data={**DATA, "title": "Keep draft", "action": "new_author"})
     assert b"Keep draft" in client.get("/papers/new?resume=1").data
+
+
+@responses.activate
+def test_metadata_endpoint(client):
+    responses.add(responses.GET, "https://api.crossref.org/works/10.1000/abc",
+                  json={"message": {"title": ["A Title"], "container-title": ["Nature"],
+                                    "type": "journal-article", "issued": {"date-parts": [[2024, 5, 17]]}}})
+    response = client.post("/papers/metadata", data={"doi": "10.1000/abc"})
+    assert response.get_json() == {
+        "ok": True,
+        "title": "A Title",
+        "venue": "Nature",
+        "publication_type": "Journal Article",
+        "publication_date": "2024-05-17",
+    }
+    assert client.post("/papers/metadata", data={"doi": "bad"}).status_code == 404
