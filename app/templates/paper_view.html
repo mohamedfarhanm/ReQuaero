@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ paper.title }}{% endblock %}
+{% block content %}
+<h1>{{ paper.title }}</h1>
+<div class="card">
+  <p><strong>Authors:</strong>
+    {% for a in paper.authors %}<a href="{{ url_for('authors.view_author', author_id=a.author_id) }}">{{ a.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+  </p>
+  <p><strong>Published:</strong> {{ paper.publication_date }} &middot; <strong>Venue:</strong> {{ paper.venue }} &middot; <strong>Type:</strong> {{ paper.publication_type }}</p>
+  {% if paper.doi %}<p><strong>DOI:</strong> <a href="https://doi.org/{{ paper.doi|urlencode }}" target="_blank" rel="noopener">{{ paper.doi }}</a></p>{% endif %}
+  {% if paper.abstract %}<p>{{ paper.abstract }}</p>{% endif %}
+  <p>
+    {% if paper.doi %}<a class="btn" href="{{ url_for('reports.download_pdf', paper_id=paper.paper_id) }}">Download PDF (open access)</a>{% endif %}
+    <a class="btn secondary" href="{{ url_for('papers.edit_paper', paper_id=paper.paper_id) }}">Edit</a>
+  </p>
+  <form class="paper-delete" method="post" action="{{ url_for('papers.delete_paper', paper_id=paper.paper_id) }}"
+        onsubmit="return confirm('Delete this paper permanently?');">
+    <button class="btn danger" type="submit">Delete</button>
+  </form>
+</div>
+{% endblock %}

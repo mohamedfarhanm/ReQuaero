@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Edit paper{% endblock %}
+{% block content %}
+<h1>Edit Publication</h1>
+{% with mode="edit" %}{% include "_paper_form.html" %}{% endwith %}
+{% endblock %}

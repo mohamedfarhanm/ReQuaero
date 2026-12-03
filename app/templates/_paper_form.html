@@ -1,0 +1,58 @@
+{# Shared by new_paper.html and paper_edit.html. Expects: values, errors, authors, publication_types, mode ('new'|'edit') #}
+<form method="post" class="card" novalidate>
+  <label for="doi">DOI <span class="muted">(optional, e.g. 10.1038/s41586-020-2649-2)</span></label>
+  <div class="paper-doi-row">
+    <input id="doi" name="doi" type="text" value="{{ values.doi }}">
+    {% if mode == 'new' %}<button class="btn secondary" type="submit" name="action" value="fetch">Fetch details from DOI</button>{% endif %}
+  </div>
+  {% if errors.doi %}<div class="field-error">{{ errors.doi }}</div>{% endif %}
+
+  <label for="title">Title *</label>
+  <input id="title" name="title" type="text" value="{{ values.title }}">
+  {% if errors.title %}<div class="field-error">{{ errors.title }}</div>{% endif %}
+
+  <label for="publication_date">Publication date *</label>
+  <input id="publication_date" name="publication_date" type="date" value="{{ values.publication_date }}">
+  {% if errors.publication_date %}<div class="field-error">{{ errors.publication_date }}</div>{% endif %}
+
+  <label for="venue">Venue (journal / conference) *</label>
+  <input id="venue" name="venue" type="text" value="{{ values.venue }}">
+  {% if errors.venue %}<div class="field-error">{{ errors.venue }}</div>{% endif %}
+
+  <label for="publication_type">Publication type *</label>
+  <select id="publication_type" name="publication_type">
+    <option value="">Choose...</option>
+    {% for t in publication_types %}<option value="{{ t }}" {% if values.publication_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+  </select>
+  {% if errors.publication_type %}<div class="field-error">{{ errors.publication_type }}</div>{% endif %}
+
+  <label for="author_ids">Authors * <span class="muted">(Ctrl/Cmd-click to select several. The selected authors appear in publication order.)</span></label>
+  <select id="author_ids" name="author_ids" multiple size="6">
+    {% for a in authors %}<option value="{{ a.author_id }}" {% if a.author_id|string in values.author_ids %}selected{% endif %}>{{ a.name }} ({{ a.department }})</option>{% endfor %}
+  </select>
+  {% if errors.author_ids %}<div class="field-error">{{ errors.author_ids }}</div>{% endif %}
+  {% if mode == 'new' %}<p><button class="btn secondary" type="submit" name="action" value="new_author">+ Create New Author</button></p>{% endif %}
+
+  <label for="abstract">Abstract <span class="muted">(optional)</span></label>
+  <textarea id="abstract" name="abstract" rows="4">{{ values.abstract }}</textarea>
+
+  <p>
+    <button class="btn" type="submit" name="action" value="save">Save Paper</button>
+    <a class="btn secondary" href="{{ url_for('papers.view_paper', paper_id=paper.paper_id) if mode == 'edit' else url_for('filters.filter_page') }}">Cancel</a>
+  </p>
+</form>
+
+<script>
+  const authorSelect = document.getElementById("author_ids");
+  const authorOptions = Array.from(authorSelect.options);
+  let selectedAuthors = Array.from(authorSelect.selectedOptions);
+  authorSelect.addEventListener("change", () => {
+    const selection = new Set(authorSelect.selectedOptions);
+    selectedAuthors = [
+      ...selectedAuthors.filter(option => selection.delete(option)),
+      ...selection
+    ];
+    const unselectedAuthors = authorOptions.filter(option => !option.selected);
+    authorSelect.replaceChildren(...selectedAuthors, ...unselectedAuthors);
+  });
+</script>

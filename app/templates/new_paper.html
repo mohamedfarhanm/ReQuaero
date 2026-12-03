@@ -2,5 +2,5 @@
 {% block title %}New Paper{% endblock %}
 {% block content %}
 <h1>Add Publication</h1>
-<div class="card muted">TODO(Member 2): DOI fetch + paper form + author multi-select with "+ Create New Author" link.</div>
+{% with mode="new" %}{% include "_paper_form.html" %}{% endwith %}
 {% endblock %}
