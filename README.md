@@ -4,7 +4,7 @@
 
 ReQuaero is a web application for a college faculty team. It keeps one central list of research papers, one profile per author, lets you filter publications, export a CSV report, and download the PDF when a paper is freely available through its DOI.
 
-> Live demo: Not deployed yet. Hosting setup is deferred.
+> Live demo: Not deployed yet. Apply the Render Blueprint when the team is ready to deploy.
 
 ## Features
 
@@ -51,7 +51,7 @@ tests/          pytest suite (conftest, factories, one test file per module)
 docs/           full project documentation
 scripts/        seed_demo.py, make_pr_stack.sh
 .github/        GitHub Actions workflow
-config.py  run.py  requirements.txt  .env.example
+config.py  run.py  requirements.txt  render.yaml  .env.example
 ```
 
 ## Getting started
@@ -94,7 +94,7 @@ External services are faked, so the tests need no internet connection. The same 
 
 ## Deployment
 
-Deployment has not been configured. The deployment guide is available in [docs/10_RENDER_DEPLOYMENT.md](docs/10_RENDER_DEPLOYMENT.md) for a later setup.
+A Render Blueprint is defined in [render.yaml](render.yaml), but it has not been applied to a Render account. Follow [docs/10_RENDER_DEPLOYMENT.md](docs/10_RENDER_DEPLOYMENT.md) to deploy.
 
 ## Documentation
 
@@ -104,7 +104,7 @@ Start at [docs/00_INDEX.md](docs/00_INDEX.md): overview, architecture, database,
 
 | Member | Responsibility |
 |---|---|
-| Member 1 | Authors module, README |
+| Member 1 | Authors module, deployment, README |
 | Member 2 | Papers module, DOI metadata |
 | Member 3 | Filters, CSV export, PDF download |
 
