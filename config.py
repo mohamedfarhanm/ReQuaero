@@ -8,9 +8,12 @@ def _database_url() -> str:
     url = os.environ.get("DATABASE_URL", "").strip()
     if not url:
         return f"sqlite:///{BASE_DIR / 'instance' / 'requaero.db'}"
-    # Render/Heroku sometimes give postgres://, SQLAlchemy needs postgresql://
+    # Render/Heroku sometimes give postgres://; SQLAlchemy needs an explicit
+    # driver because this project installs psycopg2-binary.
     if url.startswith("postgres://"):
         url = url.replace("postgres://", "postgresql://", 1)
+    if url.startswith("postgresql://"):
+        url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
     return url
 
 
