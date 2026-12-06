@@ -1,0 +1,24 @@
+# Render Blueprint: Dashboard > New > Blueprint > select this repository.
+services:
+  - type: web
+    name: requaero
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: SECRET_KEY
+        generateValue: true
+      - key: UNPAYWALL_EMAIL
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: requaero-db
+          property: connectionString
+
+databases:
+  - name: requaero-db
+    plan: free
